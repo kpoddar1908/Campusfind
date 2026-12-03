@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Find what matters{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> YOUR CAMPUS, CONNECTED</div>
+    <h1>Lost something?<br><em>Let's bring it</em> back.</h1>
+    <p>A central place to report lost belongings, share found items and discover possible matches across your campus.</p>
+    <div class="hero-actions"><a class="btn primary" href="{{ url_for('report') }}">Report an item <span>→</span></a><a class="btn secondary" href="{{ url_for('dashboard') }}">Explore reports</a></div>
+    <div class="trust-line">Simple reporting · Smarter matching · Human-verified returns</div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="floating-card card-wallet"><span class="item-emoji">👛</span><div><b>Wallet</b><small>Library · Today</small></div><span class="tag found">FOUND</span></div>
+    <div class="floating-card card-keys"><span class="item-emoji">🔑</span><div><b>Keys</b><small>Block A · Yesterday</small></div><span class="tag lost">LOST</span></div>
+    <div class="match-bubble"><span>✦</span><b>Possible match</b><small>Review suggested items</small></div>
+    <div class="hero-center">⌕</div>
+  </div>
+</section>
+<section class="stats">
+  <div><strong>{{ total }}</strong><span>Total reports</span></div><div><strong>{{ lost }}</strong><span>Active lost items</span></div><div><strong>{{ found }}</strong><span>Active found items</span></div><div><strong>24/7</strong><span>Report anytime</span></div>
+</section>
+<section class="section-head"><div><div class="eyebrow">GET STARTED</div><h2>One small report.<br><em>A big relief.</em></h2></div><p>Whether you've misplaced something or picked up an item, CampusFind helps connect the two sides.</p></section>
+<section class="action-grid">
+  <a class="action-card lost-card" href="{{ url_for('report') }}"><span class="action-icon">↗</span><span class="mini-label">CAN'T FIND IT?</span><h3>I've lost<br>something.</h3><p>Share its details and photo so someone can recognise it.</p><b>Report lost item →</b></a>
+  <a class="action-card found-card" href="{{ url_for('report') }}"><span class="action-icon">✦</span><span class="mini-label">FOUND SOMETHING?</span><h3>I've found<br>an item.</h3><p>Help its owner find their way back to it.</p><b>Report found item →</b></a>
+</section>
+<section class="recent"><div class="section-head compact"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Recent reports</h2></div><a class="text-link" href="{{ url_for('dashboard') }}">View all →</a></div>
+{% if recent %}<div class="item-grid">{% for item in recent %}<a class="item-card" href="{{ url_for('matches', report_id=item.id) }}">{% if item.image_filename %}<img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="Item photo">{% else %}<div class="no-image">⌕</div>{% endif %}<div class="item-card-body"><span class="tag {{ item.report_type|lower }}">{{ item.report_type }}</span><h3>{{ item.item_name }}</h3><p>{{ item.category }} · {{ item.colour }}</p><small>⌖ {{ item.location }}</small></div></a>{% endfor %}</div>{% else %}<div class="empty-state">No reports yet. Be the first to add one.</div>{% endif %}
+</section>
+{% endblock %}

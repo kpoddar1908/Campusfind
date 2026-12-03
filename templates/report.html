@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Submit a report{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">HELP THE COMMUNITY</div><h1>Make a <em>report.</em></h1><p>The more details you share, the easier it is to identify a possible match.</p></div>
+<form class="form-panel" method="POST" enctype="multipart/form-data">
+  <div class="form-section-title"><span>01</span><div><b>What happened?</b><small>Choose the type of report</small></div></div>
+  <div class="choice-row"><label class="choice"><input type="radio" name="report_type" value="Lost" required><span><b>↗ I lost an item</b><small>I'm looking for something</small></span></label><label class="choice"><input type="radio" name="report_type" value="Found" required><span><b>✦ I found an item</b><small>I want to help its owner</small></span></label></div>
+  <div class="form-section-title"><span>02</span><div><b>Item details</b><small>Describe the object clearly</small></div></div>
+  <div class="form-grid">
+    <label>Item name *<input name="item_name" placeholder="e.g. Black wireless headphones" required></label>
+    <label>Category *<select name="category" required><option value="">Select category</option><option>Electronics</option><option>Accessories</option><option>Stationery</option><option>Clothing</option><option>Keys</option><option>Wallet / Cards</option><option>Books</option><option>Other</option></select></label>
+    <label>Colour *<input name="colour" placeholder="e.g. Black" required></label>
+    <label>Location *<input name="location" placeholder="e.g. Library, Block A" required></label>
+    <label>Date *<input type="date" name="event_date" required></label>
+    <label>Contact details *<input name="contact" placeholder="Email or phone number" required></label>
+  </div>
+  <label class="full-label">Additional description<textarea name="description" rows="4" placeholder="Mention brand, distinguishing marks or other useful details..."></textarea></label>
+  <label class="upload-box"><span class="upload-icon">↑</span><b>Add an item photo</b><small>PNG, JPG or WEBP · Maximum 5 MB</small><input type="file" name="image" accept=".png,.jpg,.jpeg,.webp"></label>
+  <div class="privacy-note">🔒 Contact details are collected for this prototype's matching workflow. Only share details you are comfortable using for project testing.</div>
+  <button class="btn primary submit-btn" type="submit">Submit report <span>→</span></button>
+</form>
+{% endblock %}
